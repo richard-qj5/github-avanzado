@@ -1,0 +1,17 @@
+name: prueba
+on: push
+
+jobs:
+  comparar:
+    runs-on: self-hosted
+    steps:
+      - name: Comparar DEV_TOKEN con LOCAL_DEV_TOKEN
+        env:
+          SECRET_DEV: ${{ secrets.DEV_TOKEN }}
+        run: |
+          if ($env:SECRET_DEV -ceq $env:LOCAL_DEV_TOKEN) {
+            Write-Host "Los tokens COINCIDEN"
+          } else {
+            Write-Host "Los tokens NO coinciden"
+            exit 1
+          }
